@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaMotion AI | Video Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --glass: rgba(15, 15, 20, 0.8);
+            --accent: #00f2ff;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .bg-animate {
+            background: linear-gradient(-45deg, #050505, #1a1a2e, #0f0f1a, #000000);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .accent-glow {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .aspect-card.active {
+            border-color: var(--accent);
+            background: rgba(0, 242, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-animate min-h-screen">
+
+    <nav class="p-6 flex justify-between items-center sticky top-0 z-50 glass-panel border-b">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center">
+                <i data-lucide="play" class="w-5 h-5 text-black fill-current"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tighter italic">LUMINA<span class="text-cyan-400">MOTION</span></span>
+        </div>
+        <button class="p-2 rounded-full hover:bg-white/10 transition-all">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <main class="p-4 space-y-6 max-w-lg mx-auto pb-32">
+        
+        <section class="space-y-4">
+            <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400/70 ml-1">Creation Core</h2>
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+                <textarea id="idea-input" rows="3" 
+                    class="w-full bg-transparent border-none focus:ring-0 text-lg placeholder:text-gray-600 resize-none"
+                    placeholder="Describe your motion graphic idea..."></textarea>
+                
+                <div class="flex gap-2 flex-wrap">
+                    <span class="px-3 py-1 rounded-full border border-white/10 text-[10px] uppercase font-semibold text-gray-400 cursor-pointer hover:border-cyan-400 transition-all">#Cyberpunk</span>
+                    <span class="px-3 py-1 rounded-full border border-white/10 text-[10px] uppercase font-semibold text-gray-400 cursor-pointer hover:border-cyan-400 transition-all">#Minimalist</span>
+                    <span class="px-3 py-1 rounded-full border border-white/10 text-[10px] uppercase font-semibold text-gray-400 cursor-pointer hover:border-cyan-400 transition-all">#Luxury</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-2 gap-4">
+            <div class="glass-panel p-4 rounded-2xl">
+                <p class="text-[10px] font-bold text-gray-500 uppercase mb-3">Format</p>
+                <div class="flex justify-around items-end h-12">
+                    <div class="w-6 h-10 border-2 border-cyan-400/50 rounded-sm hover:bg-cyan-400/20 transition-all cursor-pointer" title="Vertical 9:16"></div>
+                    <div class="w-10 h-6 border-2 border-white/20 rounded-sm hover:bg-white/10 transition-all cursor-pointer" title="Landscape 16:9"></div>
+                </div>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl flex flex-col justify-between">
+                <p class="text-[10px] font-bold text-gray-500 uppercase">Duration</p>
+                <select class="bg-transparent text-white font-bold text-lg focus:outline-none">
+                    <option class="bg-slate-900">05s</option>
+                    <option class="bg-slate-900">15s</option>
+                    <option class="bg-slate-900">30s</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+             <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400/70 ml-1">Visual DNA</h2>
+             <div class="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+                <div class="flex-shrink-0 w-32 h-40 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 p-4 flex flex-col justify-end relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all"></div>
+                    <span class="relative font-bold text-sm">Synthwave</span>
+                </div>
+                <div class="flex-shrink-0 w-32 h-40 rounded-2xl bg-gradient-to-br from-zinc-700 to-zinc-900 p-4 flex flex-col justify-end">
+                    <span class="font-bold text-sm">Industrial</span>
+                </div>
+                <div class="flex-shrink-0 w-32 h-40 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 p-4 flex flex-col justify-end">
+                    <span class="font-bold text-sm">Organic</span>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <div class="fixed bottom-0 left-0 right-0 p-6 glass-panel border-t border-white/10">
+        <button onclick="generateVideo()" class="w-full bg-white text-black h-16 rounded-2xl font-extrabold flex items-center justify-center gap-3 active:scale-95 transition-all accent-glow">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            GENERATE CONTENT
+        </button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function generateVideo() {
+            const btn = document.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            // UI Feedback
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> ENGAGING AI ENGINE...`;
+            lucide.createIcons();
+
+            // Simulate AI logic
+            setTimeout(() => {
+                alert("Concept Sent to Gemini Engine. Check your console for the prompt output.");
+                btn.innerHTML = originalText;
+                lucide.createIcons();
+                
+                console.log("PROMPT EXPORT: Cinematic 3D motion graphic, " + document.getElementById('idea-input').value + ", hyper-realistic textures, octane render, 8k resolution.");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
